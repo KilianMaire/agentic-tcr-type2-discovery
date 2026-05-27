@@ -1,0 +1,57 @@
+{
+  "datasets": {
+    "asthma_airway_rahimi": {
+      "accession": "GSE297584",
+      "allergen": "aeroallergen",
+      "doi": "10.1101/2025.05.08.652962",
+      "frac_paired_tcr": 0.6861,
+      "hash": "5d307f0204ef75df66ba5685fe8909f272adff996c3e2ddfc935fa35e7247fbf",
+      "id": "asthma_airway_rahimi",
+      "n_cells": 26264,
+      "n_genes": 24737,
+      "platform": "10x 5' GEX+VDJ",
+      "species": "human",
+      "version": 1
+    },
+    "hdm_human_seumois": {
+      "accession": "GSE146170",
+      "allergen": "der_p",
+      "doi": "10.1126/sciimmunol.aba6087",
+      "frac_paired_tcr": 0.0,
+      "hash": "22494c0cf65e362f36777bfc3bc9761f6d1c024742166204cfcb38f55d57f2d6",
+      "id": "hdm_human_seumois",
+      "n_cells": 42305,
+      "n_genes": 17100,
+      "platform": "10x 3' GEX (no VDJ)",
+      "species": "human",
+      "version": 1
+    },
+    "helminth_mouse": {
+      "accession": "GSE181342",
+      "allergen": "nippostrongylus",
+      "doi": "10.7554/eLife.74183",
+      "frac_paired_tcr": 0.772,
+      "hash": "46665dc9b53b371c05e28f880ccaba4ca7851b693765a182f691b5865bb06bcf",
+      "id": "helminth_mouse",
+      "n_cells": 6319,
+      "n_genes": 31053,
+      "platform": "10x 5' GEX+VDJ",
+      "species": "mouse",
+      "version": 1
+    },
+    "pandisease_tcr_ref": {
+      "accession": "10.5281/zenodo.12741480",
+      "allergen": "mixed",
+      "doi": "10.1038/s41421-025-00836-7",
+      "frac_paired_tcr": 1.0,
+      "hash": "e524473f6486f49ed058e84be90fc6e4aee901732fdf9698cb46b2631e912291",
+      "id": "pandisease_tcr_ref",
+      "n_cells": 1142444,
+      "n_genes": 3000,
+      "platform": "10x 5' GEX+VDJ (int\u00e9gr\u00e9)",
+      "species": "human",
+      "version": 1
+    }
+  },
+  "schema_version": 1
+}

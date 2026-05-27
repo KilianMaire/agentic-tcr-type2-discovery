@@ -1,0 +1,17 @@
+#!/bin/sh
+# Bloque les push directs vers main. Le main n'avance que par PR mergée sur GitHub.
+# Echappatoire ponctuelle pour le coordinateur: ALLOW_PUSH_MAIN=1 git push ...
+remote="$1"
+while read local_ref local_sha remote_ref remote_sha; do
+    if [ "$remote_ref" = "refs/heads/main" ]; then
+        if [ "$ALLOW_PUSH_MAIN" = "1" ]; then
+            echo "pre-push: push direct sur main autorise (ALLOW_PUSH_MAIN=1)." >&2
+        else
+            echo "pre-push: REFUSE. Ne pousse pas directement sur main." >&2
+            echo "  Ouvre une PR: gh pr create --base main" >&2
+            echo "  Coordinateur en dernier recours: ALLOW_PUSH_MAIN=1 git push" >&2
+            exit 1
+        fi
+    fi
+done
+exit 0

@@ -1,0 +1,6 @@
+# Sorties régénérables de la pipeline B3. On versionne le code qui les produit
+# et FINDINGS.md, jamais les tables/figures (synthétiques sur fixtures, lourdes
+# sur données réelles).
+tables/
+figures/
+run_summary.json

@@ -1,0 +1,174 @@
+# Descripteurs des datasets publics ciblés. B1 complète accessions et URLs.
+# specificity_assay et has_paired_tcr documentent ce qu'on attend, à vérifier au téléchargement.
+# role: discovery_engine = carburant principal de la thèse ; replication = réplication type 2 ;
+#       anchor = signature d'état sans TCR ; tcr_reference = référence TCR à grande échelle (hors type 2) ;
+#       benchmark = référence hors allergie ; pending/blocked.
+
+datasets:
+  # ----- moteurs de découverte (priorité B1) -----
+  - id: pandisease_tcr_ref
+    species: human
+    allergen: mixed
+    role: tcr_reference   # RECADRÉ 2026-05-27: référence TCR CD4, PAS un dataset type 2, ne compte pas dans le go/no-go D2
+    source: "huARdb v2 / TCR-DeepInsight, Cell Discov 2025 (Zhejiang Univ + Tencent)"
+    doi: "10.1038/s41421-025-00836-7"
+    accession: "10.5281/zenodo.12741480"  # Zenodo, CC-BY 4.0. Dépôt = matrice intégrée log-norm 3000 HVG, AUCUN compte brut.
+    specificity_assay: "none (atlas multi-études)"
+    has_paired_tcr: true
+    notes: "Réalité vérifiée: 68 études cancer/auto-immun/infection/IBD, aucune condition asthme/allergie/dermatite, aucun label Th2 natif. Ingéré = compartiment CD4 entier (~1.14M) + TCR apparié comme référence TCR à grande échelle. Programme type 2 à dériver de novo par B2. Voir QC.md."
+
+  - id: asthma_airway_rahimi
+    species: human
+    allergen: aeroallergen
+    role: discovery_engine
+    source: "Rahimi 2025, bioRxiv; publié Mucosal Immunol 2026 (MGH/Broad), BAL + brossage bronchique"
+    doi: "10.1101/2025.05.08.652962"
+    accession: "GSE297584"  # confirmé, public 2026-03-10. 6 sujets (3 sains, 3 asthme allergique). FASTQ bruts sous dbGaP phs004253 (accès contrôlé).
+    specificity_assay: "none (CD3 trié par tissu), Th2 défini transcriptionnellement"
+    has_paired_tcr: true
+    notes: "asthme allergique humain, 10x scRNA + TCR apparié, clones Th2 expandus en muqueuse. Th2 transcriptionnel, pas antigène-spécifique, caveat à porter."
+
+  # ----- réplication et ancrage type 2 (déjà livrés) -----
+  # ----- bloqué -----
+  - id: canf_human
+    species: human
+    allergen: can_f
+    role: blocked
+    source: "Vandamme et Kinnunen 2021, J Allergy Clin Immunol"
+    doi: "10.1016/j.jaci.2021.11.018"
+    accession: "NONE_IN_GEO"      # aucun dataset GEO lié (elink pubmed 34863852 -> rien). Probable EGA accès contrôlé ou sur demande. B1 confirme via la data availability JACI.
+    gene_expression: "targeted panel"  # PAS whole-transcriptome. Caveat majeur pour B3, scoring de signatures limité aux gènes du panel.
+    specificity_assay: "CD154 enrichment, index sort"
+    has_paired_tcr: true
+    notes: "template humain allergène-spécifique scTCR + GEX ciblé + phénotype FACS index. Téléchargeabilité incertaine, panel ciblé."
+    data_availability: >-
+      Vérifié 2026-05-27 (PMID 34863852). elink NCBI pubmed -> gds (GEO) et
+      pubmed -> sra renvoient des linksets vides, aucun dépôt public lié.
+      Texte data availability JACI non consultable (paywall ScienceDirect, pas
+      de version PMC). GEX par panel ciblé (l'abstract parle de targeted gene
+      expression analysis), pas de whole-transcriptome. Aucune accession
+      inventée. Action coordinateur: demander les données à l'auteur
+      correspondant (Tuure Kinnunen, UEF) ou vérifier les tables supplémentaires
+      JACI. EGA accès contrôlé possible mais non confirmé. Bloqué côté B1.
+
+  - id: helminth_mouse
+    species: mouse
+    allergen: nippostrongylus
+    role: replication
+    source: "Radtke 2022, eLife"
+    doi: "10.7554/eLife.74183"
+    accession: "GSE181342"        # confirmé, data availability eLife
+    specificity_assay: "Th2 reporter / infection"
+    has_paired_tcr: true
+    notes: "réplication type 2 souris, whole-transcriptome + clonotype TCR, MLN et poumon. Support principal de l'axe différenciation (D3) intra-souris."
+
+  - id: hdm_human_seumois
+    species: human
+    allergen: der_p
+    role: anchor
+    source: "Seumois 2020, Sci Immunol"
+    doi: "10.1126/sciimmunol.aba6087"
+    accession: "GSE146170"        # plus GSE146172, GSE146046
+    specificity_assay: "CD154/CD137 after HDM stim"
+    has_paired_tcr: false         # transcriptome seul, sert pour les signatures d'état (B3)
+    notes: "pas de TCR, ancre la signature d'état Th2 à l'allergène HDM réel (humain). Fournit les gene sets d'état, pas de clones."
+
+  # ----- benchmark externe hors allergie (optionnel, B4) -----
+  - id: celiac_dq2_sollid
+    species: human
+    allergen: gluten
+    role: benchmark
+    source: "Sollid/Rossjohn, cœliaque HLA-DQ2, scTCR apparié"
+    doi: "10.1073/pnas.1914308117"
+    accession: "TODO_B4"          # CD4 gluten-spécifiques, HLA fixé par design (DQ2.5 biaisé vs DQ2.2 divers). Vérifier dépôt des séquences TCR.
+    specificity_assay: "HLA-DQ2 tetramer"
+    has_paired_tcr: true
+    notes: "benchmark germline×MHC-II établi. Hors allergie, sert de point de comparaison méthodo, pas de résultat du coeur."
+
+  - id: ra_drb1_0401
+    species: human
+    allergen: citrullinated_self
+    role: benchmark
+    source: "Sharma/Malmström/Kwok 2021, PR HLA-DRB1*04:01, cit-TNC"
+    doi: "10.1038/s41598-021-04291-8"
+    accession: "TODO_B4"          # CD4 cit-TNC tétramère-triés, scTCR α/β apparié, biais TCR sur HLA fixé. Karolinska (Achour).
+    specificity_assay: "HLA-DR4 tetramer"
+    has_paired_tcr: true
+    notes: "benchmark germline×MHC-II établi. Recoupe @Loh_2024 (groupe Rossjohn citrulline). Hors allergie."
+
+  # ----- candidats type 2 supplémentaires évalués 2026-05-27 (réplication humain-humain) -----
+  # Bilan: aucun n'est ingérable par B1 (accès contrôlé, pas de dépôt public, ou pas de TCR).
+  - id: ad_skin_werfel
+    species: human
+    allergen: none            # dermatite atopique, pas d'allergène unique défini
+    role: blocked
+    source: "Zhang/Werfel 2022, Allergy. AD vs psoriasis, peau + sang appariés"
+    doi: "10.1111/all.15486"
+    accession: "EGAS00001007055"   # EGA accès contrôlé (dataset EGAD00001010106), fastq seuls
+    specificity_assay: "none (immunocytes triés peau/sang)"
+    has_paired_tcr: true           # scRNA + scTCR apparié confirmé (motifs CDR3 clonaux analysés)
+    notes: "Dermatite atopique humaine avec scTCR apparié, SCIENTIFIQUEMENT pertinent pour D2. Mais bloqué côté B1: dépôt EGA à accès contrôlé (Data Access Committee, accès contrôlé voir le data availability statement du papier), et seuls les fastq scRNA semblent déposés (contigs TCR non déposés publiquement). Pas d'ingestion programmatique. 12 échantillons, AD vs psoriasis, peau + sang."
+    data_availability: >-
+      Vérifié 2026-05-27 (PMID 35986602). Données brutes sur EGA, étude
+      EGAS00001007055, dataset EGAD00001010106 (96 fastq.gz, 110 Go, 12
+      échantillons), accès contrôlé via Data Access Committee EGAC00001003129,
+      accès contrôlé, voir le data availability statement du papier. Le dataset EGA est
+      décrit comme fastq scRNA-seq uniquement, les contigs/clonotypes TCR ne
+      sont pas dans le dépôt public. Matrices traitées "sur demande" (serveur
+      local CiiM). Aucun dépôt GEO/ArrayExpress/SRA/Zenodo. Texte data
+      availability complet derrière paywall Wiley, non consultable. TCR apparié
+      = OUI (analyse clonotypique), mais non ingérable sans demande DAC + demande
+      séparée des données TCR. Action coordinateur si voulu: demande DAC.
+
+  - id: crswnp_sinus_xu
+    species: human
+    allergen: none            # polypose nasale (CRSwNP), inflammation type 2
+    role: blocked
+    source: "Xu/Bachert/Zhang 2023, Clin Immunol. CRSwNP sévère, muqueuse sinusienne"
+    doi: "10.1016/j.clim.2023.109791"
+    accession: "NONE_FOUND"        # aucun dépôt public localisable (GEO/SRA/NGDC vides au 2026-05-27)
+    specificity_assay: "none (multi-omique single-cell, GEX + CITE-seq + VDJ T/B)"
+    has_paired_tcr: true           # design 5' multi-omique avec VDJ TCR/BCR (probable, non confirmé Methods)
+    notes: "CRSwNP humain, design multi-omique 5' avec TCR/BCR VDJ (repertoires skewed en NP), donc scTCR apparié très probable. Mais bloqué: aucun dépôt public trouvable. Confirmation paired TRA+TRB et localisation du dépôt nécessitent le full text paywallé."
+    data_availability: >-
+      Vérifié 2026-05-27 (PMID 37769787). Aucune accession publique localisée:
+      recherches GEO (gds), BioProject/SRA, et NGDC (GSA/OMIX/HRA/CRA/PRJCA)
+      sans résultat correspondant. Europe PMC: hasData=N. Article closed-access
+      ScienceDirect, pas de PMC ni copie OA, texte data availability non
+      consultable. Données humaines chinoises possiblement sous dépôt contrôlé
+      (HRA) ou sur demande (accès contrôlé, voir le data availability statement
+      du papier). TCR apparié = probable mais
+      non confirmé. Non ingérable par B1 tant que le dépôt n'est pas identifié.
+
+  - id: hif2a_th2_zou
+    species: human
+    allergen: none            # asthme + CRS, Th2 stem-like, étude majoritairement souris
+    role: blocked
+    source: "Zou/Zhang 2024, Immunity. HIF2α et polarisation Th2 stem-like"
+    doi: "10.1016/j.immuni.2024.11.001"
+    accession: "NONE_FOUND"        # aucun dépôt public localisable; PAS de scTCR de toute façon
+    specificity_assay: "none (scRNA-seq CD4 humain, pas de VDJ)"
+    has_paired_tcr: false          # scRNA-seq seul, "TCR" cité uniquement comme voie de signalisation
+    notes: "PAS DE scTCR apparié = inutile pour D2 (le coordinateur l'a demandé noté). scRNA-seq CD4 humain (asthme/CRS) sans VDJ; étude surtout mécanistique souris (HIF2α/Epas1). Même si un dépôt était trouvé, l'absence de TCR le rend hors périmètre D2."
+    data_availability: >-
+      Vérifié 2026-05-27 (PMID 39609127). Aucun signal de répertoire TCR dans
+      l'abstract, les termes MeSH, ni les mots-clés (seul "scRNA sequencing"
+      présent; "TCR" apparaît comme voie de signalisation TCR-PI3K-AKT, pas
+      comme séquençage de répertoire). Aucune accession GEO/SRA liée dans Europe
+      PMC datalinks. GSE229875 trouvé mais vérifié comme une AUTRE étude (axe
+      Epas1-Myl9/12, hypertension pulmonaire), NE PAS utiliser. Dépôt éventuel
+      possiblement sous NGDC/GSA. Texte data availability STAR
+      Methods derrière paywall Cell. Conclusion: pas de TCR apparié, dataset non
+      pertinent pour D2.
+
+  # ----- en attente -----
+  - id: hdm_mouse_immgent
+    species: mouse
+    allergen: der_p
+    role: pending
+    source: "ImmGenT 2025, bioRxiv preprint"
+    doi: "10.1101/2025.10.03.680350"
+    accession: "TODO_PENDING"     # github immgen/immgen_t_git, pas d'accession GEO encore
+    specificity_assay: "I-Ab/Der p1 tetramer"
+    has_paired_tcr: true
+    notes: "données non déposées à ce jour, ajouter si publiées. Débloquerait Q1a cross-allergène souris."
